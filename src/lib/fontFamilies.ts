@@ -1,3 +1,43 @@
-import * as fontManager from 'font-manager'
-const fonts = fontManager.findFontsSync({})
-export default fonts
+// Common font families that work across platforms
+// Removed font-manager dependency for better Apple Silicon compatibility
+export default [
+  // Monospace fonts
+  { postscriptName: 'Menlo', monospace: true, path: '' },
+  { postscriptName: 'Monaco', monospace: true, path: '' },
+  { postscriptName: 'Courier New', monospace: true, path: '' },
+  { postscriptName: 'Courier', monospace: true, path: '' },
+  { postscriptName: 'SF Mono', monospace: true, path: '' },
+  { postscriptName: 'Consolas', monospace: true, path: '' },
+  { postscriptName: 'Lucida Console', monospace: true, path: '' },
+  { postscriptName: 'Source Code Pro', monospace: true, path: '' },
+  { postscriptName: 'Fira Code', monospace: true, path: '' },
+  { postscriptName: 'Fira Mono', monospace: true, path: '' },
+  { postscriptName: 'DejaVu Sans Mono', monospace: true, path: '' },
+  { postscriptName: 'Inconsolata', monospace: true, path: '' },
+  { postscriptName: 'Ubuntu Mono', monospace: true, path: '' },
+  // Standard fonts
+  { postscriptName: 'SF Pro Text', monospace: false, path: '' },
+  { postscriptName: 'SF Pro Display', monospace: false, path: '' },
+  { postscriptName: 'Helvetica Neue', monospace: false, path: '' },
+  { postscriptName: 'Helvetica', monospace: false, path: '' },
+  { postscriptName: 'Arial', monospace: false, path: '' },
+  { postscriptName: 'Segoe UI', monospace: false, path: '' },
+  { postscriptName: 'Verdana', monospace: false, path: '' },
+  { postscriptName: 'Tahoma', monospace: false, path: '' },
+  { postscriptName: 'Trebuchet MS', monospace: false, path: '' },
+  { postscriptName: 'Gill Sans', monospace: false, path: '' },
+  { postscriptName: 'Georgia', monospace: false, path: '' },
+  { postscriptName: 'Times New Roman', monospace: false, path: '' },
+  { postscriptName: 'Palatino', monospace: false, path: '' },
+  { postscriptName: 'Optima', monospace: false, path: '' },
+  // Japanese fonts
+  { postscriptName: 'Hiragino Sans', monospace: false, path: '' },
+  { postscriptName: 'Hiragino Kaku Gothic ProN', monospace: false, path: '' },
+  { postscriptName: 'Hiragino Mincho ProN', monospace: false, path: '' },
+  { postscriptName: 'Yu Gothic UI', monospace: false, path: '' },
+  { postscriptName: 'Yu Mincho', monospace: false, path: '' },
+  { postscriptName: 'Noto Sans CJK JP', monospace: false, path: '' },
+  { postscriptName: 'Noto Serif CJK JP', monospace: false, path: '' },
+  { postscriptName: 'Osaka', monospace: false, path: '' },
+  { postscriptName: 'Osaka-Mono', monospace: true, path: '' },
+]

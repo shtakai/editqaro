@@ -29,7 +29,11 @@ let position: number[]
 let size: number[]
 
 // Standard scheme must be registered before the app is ready
-protocol.registerStandardSchemes(['app'], { secure: true })
+// protocol.registerStandardSchemes is deprecated in Electron 13+
+// Use protocol.registerSchemesAsPrivileged instead
+protocol.registerSchemesAsPrivileged([
+  { scheme: 'app', privileges: { secure: true, standard: true } }
+])
 function createMainWindow() {
   if (!size) {
     size = [600, 400]

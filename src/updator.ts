@@ -12,14 +12,14 @@ if (isProduction) {
     console.log('update-not-available')
   )
 
-  autoUpdater.on('update-downloaded', () => {
+  autoUpdater.on('update-downloaded', async () => {
     console.log('update-downloaded')
-    const dialogIndex = dialog.showMessageBox({
+    const result = await dialog.showMessageBox({
       message: 'アップデートあり',
       detail: '再起動してインストールできます。',
       buttons: ['再起動', '後で'],
     })
-    if (dialogIndex === 0) {
+    if (result.response === 0) {
       autoUpdater.quitAndInstall()
     }
   })

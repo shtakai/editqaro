@@ -1,6 +1,13 @@
 {
   "mac": {
-    "icon": "icons/mac/app.icns"
+    "icon": "icons/mac/app.icns",
+    "target": [
+      {
+        "target": "zip",
+        "arch": ["x64", "arm64"]
+      }
+    ],
+    "category": "public.app-category.developer-tools"
   },
   "win": {
     "icon": "icons/win/app.ico"
@@ -8,5 +15,6 @@
   "linux": {
     "icon": "icons/png"
   },
-  "extends": null
+  "extends": null,
+  "publish": null
 }
