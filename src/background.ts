@@ -199,10 +199,10 @@ app.on('activate', () => {
 
 // create main BrowserWindow when electron is ready
 app.on('ready', async () => {
-  if (isDevelopment && !process.env.IS_TEST) {
-    // Install Vue Devtools
-    await installVueDevtools()
-  }
+  // Skip Vue Devtools installation due to compatibility issues with Electron 13
+  // The installVueDevtools() function from vue-cli-plugin-electron-builder causes
+  // "Invalid header: Does not start with Cr24" error when trying to install the Vue Devtools extension
+  // Devtools can still be opened manually via the menu (Alt+Cmd+I / Ctrl+Shift+I)
   mainWindow = createMainWindow()
 })
 
