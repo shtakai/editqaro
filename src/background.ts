@@ -43,6 +43,10 @@ function createMainWindow() {
     height: size[1],
     titleBarStyle: 'hidden',
     alwaysOnTop: false,
+    webPreferences: {
+      nodeIntegration: true,
+      contextIsolation: false,
+    },
   })
 
   if (isDevelopment) {
