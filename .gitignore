@@ -22,3 +22,10 @@ yarn-error.log*
 
 #Electron-builder output
 /dist_electron
+
+# npm lock file (project uses yarn)
+package-lock.json
+
+# Playwright test output
+/test-results
+/playwright-report
