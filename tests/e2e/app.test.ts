@@ -1,0 +1,103 @@
+/**
+ * E2E tests for Editaro application
+ * Tests the full application on Apple Silicon using Playwright + _electron API
+ */
+import { test, expect } from '@playwright/test'
+import { _electron as electron } from 'playwright'
+import * as path from 'path'
+import * as fs from 'fs'
+
+const APP_PATH = path.join(__dirname, '../../dist_electron/mac-universal/Editaro.app/Contents/MacOS/Editaro')
+
+// Check app binary exists before running e2e tests
+const appExists = fs.existsSync(APP_PATH)
+
+test.describe('Editaro E2E Tests', () => {
+  test.skip(!appExists, 'Built app not found. Run npm run build:electron first.')
+
+  let electronApp: Awaited<ReturnType<typeof electron.launch>>
+
+  test.beforeEach(async () => {
+    electronApp = await electron.launch({
+      executablePath: APP_PATH,
+      args: [],
+      env: {
+        ...process.env,
+        NODE_ENV: 'production',
+      },
+    })
+  })
+
+  test.afterEach(async () => {
+    if (electronApp) {
+      await electronApp.close()
+    }
+  })
+
+  test('app launches and shows main window', async () => {
+    const window = await electronApp.firstWindow()
+    await window.waitForLoadState('domcontentloaded')
+
+    // Window should be visible
+    expect(window).toBeTruthy()
+    const title = await window.title()
+    // Electron apps often have empty title when using custom title bar
+    expect(title).toBeDefined()
+  })
+
+  test('Monaco editor renders in the window', async () => {
+    const window = await electronApp.firstWindow()
+    await window.waitForLoadState('domcontentloaded')
+    await window.waitForTimeout(2000)
+
+    // Editor element should exist
+    const editor = window.locator('#editor')
+    await expect(editor).toBeVisible()
+
+    // Monaco editor creates specific DOM elements (role="code" targets the main editor, not widgets)
+    const monacoContainer = window.locator('.monaco-editor[role="code"]')
+    await expect(monacoContainer).toBeVisible()
+  })
+
+  test('status bar shows character count', async () => {
+    const window = await electronApp.firstWindow()
+    await window.waitForLoadState('domcontentloaded')
+    await window.waitForTimeout(2000)
+
+    // Status bar should be visible
+    const navBar = window.locator('.nav-bar')
+    await expect(navBar).toBeVisible()
+
+    // Character count should be shown
+    const charCount = window.locator('text=/Characters:/i')
+    await expect(charCount).toBeVisible()
+  })
+
+  test('status bar shows line count', async () => {
+    const window = await electronApp.firstWindow()
+    await window.waitForLoadState('domcontentloaded')
+    await window.waitForTimeout(2000)
+
+    const lineCount = window.locator('text=/Lines:/i')
+    await expect(lineCount).toBeVisible()
+  })
+
+  test('status bar shows language selector', async () => {
+    const window = await electronApp.firstWindow()
+    await window.waitForLoadState('domcontentloaded')
+    await window.waitForTimeout(2000)
+
+    // Language select should be in the nav bar
+    const langSelect = window.locator('.nav-bar select')
+    await expect(langSelect).toBeVisible()
+  })
+
+  test('app has draggable title bar', async () => {
+    const window = await electronApp.firstWindow()
+    await window.waitForLoadState('domcontentloaded')
+    await window.waitForTimeout(2000)
+
+    const titleBar = window.locator('.draggable-title-bar')
+    await expect(titleBar).toBeVisible()
+  })
+})
