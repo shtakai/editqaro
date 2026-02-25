@@ -120,4 +120,43 @@ test.describe('Editaro E2E Tests', () => {
     const charCount = window.locator('text=/Characters: 19/i')
     await expect(charCount).toBeVisible()
   })
+
+  test('Preferences dialog opens and shows app version (tests enableRemoteModule fix)', async () => {
+    const window = await electronApp.firstWindow()
+    await window.waitForLoadState('domcontentloaded')
+    await window.waitForTimeout(2000)
+
+    // Trigger showPreferences IPC event in renderer process
+    // This tests that remote.app.getVersion() works (enableRemoteModule: true fix)
+    await window.evaluate(() => {
+      const { ipcRenderer } = require('electron')
+      ipcRenderer.emit('showPreferences')
+    })
+
+    await window.waitForTimeout(500)
+
+    // Preferences panel should be visible
+    const preferences = window.locator('#preferences')
+    await expect(preferences).toBeVisible()
+
+    // App version should be displayed (verifies remote.app.getVersion() works)
+    const versionText = window.locator('text=/エディ太郎:/i')
+    await expect(versionText).toBeVisible()
+  })
+
+  test('language selector changes editor language', async () => {
+    const window = await electronApp.firstWindow()
+    await window.waitForLoadState('domcontentloaded')
+    await window.waitForTimeout(2000)
+
+    // Select JavaScript from the language dropdown
+    const langSelect = window.locator('.nav-bar select')
+    await langSelect.selectOption('javascript')
+
+    await window.waitForTimeout(500)
+
+    // The select should now show JavaScript
+    const selectedValue = await langSelect.inputValue()
+    expect(selectedValue).toBe('javascript')
+  })
 })
