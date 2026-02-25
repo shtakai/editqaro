@@ -6,6 +6,7 @@ import { test, expect } from '@playwright/test'
 import { _electron as electron } from 'playwright'
 import * as path from 'path'
 import * as fs from 'fs'
+import * as os from 'os'
 
 const APP_PATH = path.join(__dirname, '../../dist_electron/mac-universal/Editaro.app/Contents/MacOS/Editaro')
 
@@ -18,9 +19,11 @@ test.describe('Editaro E2E Tests', () => {
   let electronApp: Awaited<ReturnType<typeof electron.launch>>
 
   test.beforeEach(async () => {
+    // Use a fresh temp directory each test to avoid localStorage state leaking between runs
+    const userDataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'editaro-test-'))
     electronApp = await electron.launch({
       executablePath: APP_PATH,
-      args: [],
+      args: [`--user-data-dir=${userDataDir}`],
       env: {
         ...process.env,
         NODE_ENV: 'production',

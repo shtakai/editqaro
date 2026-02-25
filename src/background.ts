@@ -81,9 +81,9 @@ function createMainWindow() {
     })
   })
 
-  window.webContents.on('new-window', (event, url) => {
-    event.preventDefault()
+  window.webContents.setWindowOpenHandler(({ url }) => {
     shell.openExternal(url)
+    return { action: 'deny' }
   })
 
   window.on('move', () => {
