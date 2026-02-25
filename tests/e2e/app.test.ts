@@ -100,4 +100,24 @@ test.describe('Editaro E2E Tests', () => {
     const titleBar = window.locator('.draggable-title-bar')
     await expect(titleBar).toBeVisible()
   })
+
+  test('Monaco editor accepts text input and updates character count', async () => {
+    const window = await electronApp.firstWindow()
+    await window.waitForLoadState('domcontentloaded')
+    await window.waitForTimeout(2000)
+
+    // Click the editor to focus it
+    const editor = window.locator('.monaco-editor[role="code"]')
+    await editor.click()
+
+    // Type text into the editor
+    await window.keyboard.type('Hello Apple Silicon')
+
+    // Wait for Vue reactivity to update the status bar
+    await window.waitForTimeout(500)
+
+    // Character count should reflect the typed text (19 chars)
+    const charCount = window.locator('text=/Characters: 19/i')
+    await expect(charCount).toBeVisible()
+  })
 })
