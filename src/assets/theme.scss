@@ -1,3 +1,5 @@
+@use "sass:map";
+
 $theme-colors: (
   title-bar: (
     light: linear-gradient(to top, #cccccc 0%, #d6d6d6 1px, #ebebeb 100%),
@@ -34,9 +36,9 @@ $theme-colors: (
 );
 
 @function theme-color($key: "base", $variant: "base") {
-  $map: map-get($theme-colors, $key);
+  $map: map.get($theme-colors, $key);
 
-  @return map-get($map, $variant);
+  @return map.get($map, $variant);
 }
 
 @keyframes Gradient {

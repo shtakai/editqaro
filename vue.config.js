@@ -1,4 +1,15 @@
 module.exports = {
+  css: {
+    loaderOptions: {
+      sass: {
+        sassOptions: {
+          // Silence deprecation warnings from third-party libraries (e.g. pretty-checkbox)
+          // that use legacy Sass APIs we cannot modify
+          silenceDeprecations: ['import', 'global-builtin', 'color-functions', 'legacy-js-api'],
+        },
+      },
+    },
+  },
   pluginOptions: {
     electronBuilder: {
       nodeIntegration: true,

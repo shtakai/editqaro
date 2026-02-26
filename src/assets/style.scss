@@ -1,5 +1,5 @@
-@import "~pretty-checkbox/src/pretty-checkbox.scss";
-@import "./theme.scss";
+@use "~pretty-checkbox/src/pretty-checkbox.scss";
+@use "./theme";
 
 $title-bar-height: 22px;
 
