@@ -91,7 +91,7 @@ import '../lib/theme/light-grad'
 import '../lib/theme/aesthetic'
 import '../lib/theme/aesthetic-wave'
 import themes from '../lib/theme/themes'
-import { remote } from 'electron'
+import { app } from '@electron/remote'
 import fontFamilies from '../lib/fontFamilies'
 
 interface IEditorModes {
@@ -112,7 +112,7 @@ export default class extends Vue {
     },
   ]
   themes = themes
-  appVersion = remote.app.getVersion()
+  appVersion = app.getVersion()
   fontSizes: number[] = range(10, 101)
   tabSizes: number[] = range(1, 11)
   fontFamilies = fontFamilies
